@@ -1,7 +1,6 @@
 // All non-numeric copy for the site lives here. Numbers never do: every figure on the
 // site is rendered from data/<slug>.json (copied from each repo's results/summary.json).
-// Final copy for Shutter Siege, Coyote Time and Depths (from each repo's site-copy.md).
-// Knockdown Alley is still DRAFT copy until its final text lands.
+// Final copy for all four games (from each repo's site-copy.md).
 
 export type Platform = "Desktop" | "Touch" | "VR";
 
@@ -232,48 +231,106 @@ export const GAMES: GameContent[] = [
   {
     slug: "webxr-interaction-lab",
     name: "Knockdown Alley",
-    pitch: "A neon arcade throwing gallery: VR first, and just as good with a mouse or a thumb.",
+    pitch:
+      "A neon carnival throwing gallery built for VR first: grab a ball, swing your arm and bring the whole pyramid down. It also plays on desktop and phones.",
     genre: "Arcade throwing gallery",
     engine: "three.js + WebXR",
     tech: ["three.js", "WebXR", "cannon-es"],
     platforms: ["Desktop", "Touch", "VR"],
     palette: { accent: "#ff4fb0", accent2: "#2ed6d0", deep: "#160b1c", ink: "#fdeefa" },
     about: [
-      "Timed rounds at a neon carnival stall: topple cans, smash bottles, hit moving ducks and ring the far bell for a bonus. Keep a streak going to build your combo.",
-      "In a headset you grab and throw for real. On desktop, flick the mouse; on a phone, swipe.",
+      "Knockdown Alley is a late-night arcade hall of striped booths, string lights and a wall of plush prizes. You have one round to topple cans, smash bottles, flip ducks on moving rails and ring the bonus bell, and every hit in a row pushes your combo multiplier higher. Under the hood, the throw feel, the comfort defaults and the render budget each come from the project\u2019s own seeded benchmarks.",
     ],
     features: [
-      "Physics toppling, hit particles and spatial audio",
-      "Combo multiplier, star ratings and local best scores",
-      "Teleport between stations in VR, with comfort defaults that were measured",
-      "Throw velocity from a measured estimator, so throws go where you meant",
-      "A scene that stays inside a standalone headset's frame budget",
-    ],
-    controls: [
       {
-        device: "VR controllers",
-        bindings: [
-          { input: "Grip", action: "Grab" },
-          { input: "Release grip", action: "Throw" },
-          { input: "Thumbstick", action: "Teleport" },
-        ],
+        title: "Real physics throwing",
+        text: "Grab a ball from the tray and throw with your arm in VR, a mouse flick on desktop or a swipe on a phone.",
       },
       {
-        device: "Mouse",
+        title: "Three stations plus a bonus bell",
+        text: "Can Pyramid, Bottle Smash and Duck Gallery, with a bell hung above the prize wall.",
+      },
+      {
+        title: "Combos and juice",
+        text: "A climbing multiplier, one pop-up per throw that counts up everything you knocked over, hit-stop, sparks, shattering glass and a swinging bell.",
+      },
+      {
+        title: "Comfort-first VR",
+        text: "Teleport by default, snap turning, an optional vignette for smooth movement, an in-headset menu driven by your controller\u2019s pointer, and haptics.",
+      },
+      {
+        title: "Replay value",
+        text: "Two modes, a local top-ten table per mode with initials, and achievements to chase.",
+      },
+      {
+        title: "All original",
+        text: "Procedural art and live-synthesized audio, from the synthwave loop to the rubber-duck quack.",
+      },
+    ],
+    modes: {
+      title: "Modes",
+      items: [
+        {
+          name: "Classic",
+          text: "A fixed-length round across all three stations, with up to three stars and a prize at the end.",
+        },
+        {
+          name: "Rush",
+          text: "A short clock that every hit extends. One station is HOT and pays double, and the hot spot keeps moving, so keep the clock alive.",
+        },
+        { name: "Tutorial", text: "A guided first run covering grab, throw, hit and changing station." },
+      ],
+    },
+    controls: [
+      {
+        device: "Desktop",
         bindings: [
-          { input: "Hold click", action: "Grab" },
-          { input: "Flick and release", action: "Throw" },
+          { input: "Move the mouse", action: "Look" },
+          { input: "Hold the left button", action: "Pick up a ball" },
+          { input: "Flick up and let go", action: "Throw" },
+          { input: "1 / 2 / 3 or Q / E", action: "Switch station" },
           { input: "Esc", action: "Pause" },
+          { input: "M", action: "Mute" },
+          { input: "F1", action: "Engineering overlay" },
         ],
       },
       {
         device: "Touch",
-        bindings: [{ input: "Swipe", action: "Throw" }],
+        bindings: [
+          { input: "Drag", action: "Look" },
+          { input: "Touch the lower screen", action: "Take a ball" },
+          { input: "Swipe up and lift", action: "Throw" },
+          { input: "On-screen buttons", action: "Switch station and pause" },
+        ],
+      },
+      {
+        device: "VR",
+        bindings: [
+          { input: "Grip or trigger near the tray", action: "Grab (or point at a ball)" },
+          { input: "Swing and let go", action: "Throw" },
+          { input: "Left stick", action: "Teleport" },
+          { input: "Right stick", action: "Snap turn" },
+        ],
+      },
+      {
+        device: "Gamepad",
+        bindings: [
+          { input: "Right stick", action: "Look" },
+          { input: "Hold right trigger", action: "Take a ball and charge the power" },
+          { input: "Release", action: "Throw" },
+          { input: "LB / RB", action: "Switch station" },
+          { input: "Start", action: "Pause" },
+        ],
       },
     ],
     credits: [
-      { what: "Art", source: "Built procedurally in three.js for this game", licence: "Original" },
-      { what: "Audio", source: "Synthesized in code for this game", licence: "Original" },
+      {
+        what: "Design, code and art",
+        source: "Original to this project; every model and texture is procedural",
+        licence: "Original",
+      },
+      { what: "Audio", source: "Every sound is synthesized live with the Web Audio API", licence: "Original" },
+      { what: "Libraries", source: "three.js, cannon-es and Vite", licence: "MIT" },
     ],
     playNote: "Runs in the page. Enter VR needs a WebXR headset and browser.",
     underTheHood:
