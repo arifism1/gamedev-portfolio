@@ -1,4 +1,4 @@
-import { STUDIES, SITE } from "@/content/studies";
+import { STUDIES } from "@/content/studies";
 import { repoUrl } from "@/lib/data";
 
 export default function SiteFooter() {
@@ -6,8 +6,7 @@ export default function SiteFooter() {
     <footer className="footer">
       <div className="wrap footer__inner">
         <div>
-          <p>{SITE.footer}</p>
-          <p className="footer__muted">
+          <p className="footer__note">
             Every measured value on this site is read at build time from each repository&rsquo;s{" "}
             <code>results/summary.json</code> and the metadata in its <code>results/raw</code> files.
           </p>

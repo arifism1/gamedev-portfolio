@@ -361,5 +361,4 @@ export const SITE = {
   description:
     "Game-engineering case studies with seeded benchmarks: crowd navigation, platformer feel and determinism, WebXR interaction, procedural generation and balance. Every number comes from a committed result file, and each study ships as a playable game.",
   lede: "I’m a game developer with a Unity AR/VR background, now doing an M.Tech. These four studies each take one engineering question from a real game, measure the options on seeded runs, and ship the winner in a game you can play here.",
-  footer: "Built with Claude Code assistance.",
 };

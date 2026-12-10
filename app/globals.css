@@ -1924,10 +1924,9 @@ kbd {
   font-size: var(--s--1);
 }
 
-.footer__muted {
-  margin-top: 6px;
+.footer__note {
   max-width: 60ch;
-  color: var(--muted);
+  color: var(--ink-2);
 }
 
 .footer ul {
