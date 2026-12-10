@@ -34,5 +34,3 @@ vercel --prod           # deploy
 ```
 
 Next.js 16 (App Router, static export), plain CSS, Recursive as the only typeface (its MONO axis sets every measured value), no client libraries beyond React.
-
-Built with Claude Code assistance.
