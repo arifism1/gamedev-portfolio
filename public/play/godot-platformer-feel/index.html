@@ -43,7 +43,7 @@ body { color: #f4f1e8; background-color: #1b2a22; overflow: hidden; touch-action
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2336924,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2345316,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -137,8 +137,11 @@ const engine = new Engine(GODOT_CONFIG);
 					statusProgress.value = current;
 					statusProgress.max = total;
 					const pct = Math.min(100, Math.round(current / total * 100));
-					document.getElementById('fill').style.width = pct + '%';
-					document.getElementById('pct').textContent = 'loading ' + pct + '%';
+					// Progress can still arrive after the loading overlay has been removed: guard both nodes.
+					const fill = document.getElementById('fill');
+					const label = document.getElementById('pct');
+					if (fill) fill.style.width = pct + '%';
+					if (label) label.textContent = 'loading ' + pct + '%';
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
