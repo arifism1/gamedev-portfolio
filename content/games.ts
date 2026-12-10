@@ -45,34 +45,6 @@ export interface GameContent {
   question: string;
 }
 
-export const SITE = {
-  title: "Games, built on measured systems",
-  description:
-    "Browser games by a game developer with a Unity AR/VR background: a gate-defense game, a precision platformer, a WebXR throwing gallery and a roguelike, each built on systems chosen by seeded benchmarks.",
-  heroTitle: "Play the games. Then look under the hood.",
-  heroLede:
-    "I’m a game developer with a Unity AR/VR background, now doing an M.Tech. Every game here runs in your browser, and each one is built on a system whose design choices were settled by seeded benchmarks, not by feel.",
-  method: [
-    {
-      title: "Seeded benchmarks",
-      text: "Every run takes a seed, so any number on this site can be reproduced exactly from the repository.",
-    },
-    {
-      title: "95% bootstrap CIs",
-      text: "Results are a mean with a bootstrap confidence interval across seeds, never one lucky run.",
-    },
-    {
-      title: "Held-out seeds",
-      text: "Options are tuned on one set of seeds and confirmed on seeds that tuning never touched.",
-    },
-    {
-      title: "Decisions earned by measurement",
-      text: "A design choice ships when the numbers back it, and the evidence is written down next to it.",
-    },
-  ],
-  footer: "Built with Claude Code assistance.",
-};
-
 export const GAMES: GameContent[] = [
   {
     slug: "crowd-nav-doors",

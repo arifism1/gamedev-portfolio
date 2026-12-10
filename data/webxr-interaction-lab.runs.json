@@ -1,0 +1,67 @@
+{
+  "project": "webxr-interaction-lab",
+  "rawFiles": 4,
+  "cpus": [
+    "Apple M2"
+  ],
+  "cores": [
+    8
+  ],
+  "runtimes": [
+    "Node v24.22.3"
+  ],
+  "gitShas": [
+    "c5a2bca"
+  ],
+  "renderers": [
+    "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+  ],
+  "firstRun": "2026-12-10T09:23:20.267Z",
+  "lastRun": "2026-12-10T09:23:49.371Z",
+  "load1": {
+    "min": 1.8466796875,
+    "max": 2.4697265625
+  },
+  "runs": [
+    {
+      "file": "locomotion.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "c5a2bca",
+      "date": "2026-12-10T09:23:20.828Z",
+      "load1": 1.92041015625,
+      "renderer": null
+    },
+    {
+      "file": "perf.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "c5a2bca",
+      "date": "2026-12-10T09:23:22.047Z",
+      "load1": 1.8466796875,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+    },
+    {
+      "file": "scene.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "c5a2bca",
+      "date": "2026-12-10T09:23:49.371Z",
+      "load1": 2.4697265625,
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"
+    },
+    {
+      "file": "throw.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "c5a2bca",
+      "date": "2026-12-10T09:23:20.267Z",
+      "load1": 1.92041015625,
+      "renderer": null
+    }
+  ]
+}

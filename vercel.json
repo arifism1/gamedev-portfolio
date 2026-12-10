@@ -1,5 +1,7 @@
 {
   "redirects": [
-    { "source": "/play/:project/index.html", "destination": "/play/:project/", "permanent": false }
+    { "source": "/play/:project/index.html", "destination": "/play/:project/", "permanent": false },
+    { "source": "/games/:slug", "destination": "/studies/:slug/", "permanent": true },
+    { "source": "/games/:slug/", "destination": "/studies/:slug/", "permanent": true }
   ]
 }

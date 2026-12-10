@@ -51,10 +51,31 @@ export interface GameMedia {
   trailerGif: string | null;
 }
 
+/** data/<slug>.runs.json: the metadata each raw benchmark file records, collected by scripts/provenance.mjs. */
+export interface RunsInfo {
+  project: string;
+  rawFiles: number;
+  cpus: string[];
+  cores: number[];
+  runtimes: string[];
+  gitShas: string[];
+  renderers: string[];
+  firstRun: string | null;
+  lastRun: string | null;
+  load1: { min: number; max: number } | null;
+  runs: { file: string; gitSha: string | null; date: string | null; load1: number | null }[];
+}
+
+export type LoadedChart = ChartRef & { src: string };
+
 export interface LoadedGame {
   summary: ProjectSummary | null;
+  runs: RunsInfo | null;
   hasPlay: boolean;
-  chart: (ChartRef & { src: string }) | null;
+  /** First chart that exists on disk (study cards). */
+  chart: LoadedChart | null;
+  /** Every chart listed in summary.json that exists on disk, in summary order. */
+  charts: LoadedChart[];
   media: GameMedia;
   repo: string;
 }

@@ -1,0 +1,76 @@
+{
+  "project": "procgen-balance-sim",
+  "rawFiles": 5,
+  "cpus": [
+    "Apple M2"
+  ],
+  "cores": [
+    8
+  ],
+  "runtimes": [
+    "Node v24.22.3"
+  ],
+  "gitShas": [
+    "3421e7e",
+    "ab8a003"
+  ],
+  "renderers": [],
+  "firstRun": "2026-12-10T08:47:08.317Z",
+  "lastRun": "2026-12-10T09:24:15.158Z",
+  "load1": {
+    "min": 3.96875,
+    "max": 16.1435546875
+  },
+  "runs": [
+    {
+      "file": "combat-heldout.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "3421e7e",
+      "date": "2026-12-10T08:48:03.282Z",
+      "load1": 16.1435546875,
+      "renderer": null
+    },
+    {
+      "file": "gen-bsp.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "ab8a003",
+      "date": "2026-12-10T09:24:12.107Z",
+      "load1": 3.96875,
+      "renderer": null
+    },
+    {
+      "file": "gen-ca.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "ab8a003",
+      "date": "2026-12-10T09:24:12.873Z",
+      "load1": 3.96875,
+      "renderer": null
+    },
+    {
+      "file": "gen-wfc.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "ab8a003",
+      "date": "2026-12-10T09:24:15.158Z",
+      "load1": 3.96875,
+      "renderer": null
+    },
+    {
+      "file": "tuning.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "3421e7e",
+      "date": "2026-12-10T08:47:08.317Z",
+      "load1": 14.19873046875,
+      "renderer": null
+    }
+  ]
+}

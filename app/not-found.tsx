@@ -1,27 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { GAMES } from "@/content/games";
+import { gameBySlug } from "@/content/games";
+import { STUDIES } from "@/content/studies";
 
 export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
     <section className="lost wrap">
-      <p className="lost__code num" aria-hidden="true">
-        404
-      </p>
-      <h1>This level doesn&rsquo;t exist.</h1>
-      <p className="lost__text">The link may be old, or the page moved. Pick a game instead:</p>
-      <ul className="lost__games">
-        {GAMES.map((g) => (
-          <li key={g.slug} style={{ "--accent": g.palette.accent } as CSSProperties}>
-            <Link href={`/games/${g.slug}/`}>{g.name}</Link>
+      <h1>No page at this address.</h1>
+      <p className="lost__text">The link may be old, or the page moved. The studies are here:</p>
+      <ul className="lost__list">
+        {STUDIES.map((s) => (
+          <li key={s.slug} style={{ "--study": gameBySlug(s.slug)?.palette.accent } as CSSProperties}>
+            <Link href={`/studies/${s.slug}/`}>{s.title}</Link>
           </li>
         ))}
       </ul>
-      <Link className="btn btn--ghost" href="/">
-        Back to all games
+      <Link className="btn btn--quiet" href="/">
+        Back to the overview
       </Link>
     </section>
   );

@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "sync": "node scripts/sync.mjs",
+    "sync": "node scripts/sync.mjs && node scripts/provenance.mjs",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "provenance": "node scripts/provenance.mjs",
+    "check:numbers": "node scripts/check-numbers.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

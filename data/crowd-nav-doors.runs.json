@@ -1,0 +1,105 @@
+{
+  "project": "crowd-nav-doors",
+  "rawFiles": 8,
+  "cpus": [
+    "Apple M2"
+  ],
+  "cores": [
+    8
+  ],
+  "runtimes": [
+    "Node v24.22.3"
+  ],
+  "gitShas": [
+    "44cfdb1"
+  ],
+  "renderers": [],
+  "firstRun": "2026-12-10T09:20:52.179Z",
+  "lastRun": "2026-12-10T09:21:21.896Z",
+  "load1": {
+    "min": 1.8525390625,
+    "max": 2.11572265625
+  },
+  "runs": [
+    {
+      "file": "A-avoid-off.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:20:52.179Z",
+      "load1": 2.11572265625,
+      "renderer": null
+    },
+    {
+      "file": "A-avoid-on.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:20:58.488Z",
+      "load1": 2.1064453125,
+      "renderer": null
+    },
+    {
+      "file": "B-avoid-off.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:21:09.457Z",
+      "load1": 2.00927734375,
+      "renderer": null
+    },
+    {
+      "file": "B-avoid-on.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:21:14.255Z",
+      "load1": 2.00830078125,
+      "renderer": null
+    },
+    {
+      "file": "B0-avoid-off.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:21:01.573Z",
+      "load1": 2.09765625,
+      "renderer": null
+    },
+    {
+      "file": "B0-avoid-on.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:21:06.762Z",
+      "load1": 2.00927734375,
+      "renderer": null
+    },
+    {
+      "file": "C-avoid-off.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:21:17.041Z",
+      "load1": 1.92724609375,
+      "renderer": null
+    },
+    {
+      "file": "C-avoid-on.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Node v24.22.3",
+      "gitSha": "44cfdb1",
+      "date": "2026-12-10T09:21:21.896Z",
+      "load1": 1.8525390625,
+      "renderer": null
+    }
+  ]
+}

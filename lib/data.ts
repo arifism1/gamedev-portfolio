@@ -6,9 +6,11 @@ import type {
   Decision,
   GameMedia,
   HeadlineStat,
+  LoadedChart,
   LoadedGame,
   ProjectSummary,
   ResultsTable,
+  RunsInfo,
   Seeds,
 } from "./types";
 
@@ -68,19 +70,34 @@ function loadMedia(slug: string): GameMedia {
   };
 }
 
+function readRuns(slug: string): RunsInfo | null {
+  const file = path.join(DATA_DIR, `${slug}.runs.json`);
+  if (!fs.existsSync(file)) return null;
+  return JSON.parse(fs.readFileSync(file, "utf8")) as RunsInfo;
+}
+
 export function loadGame(slug: string): LoadedGame {
   const summary = readSummary(slug);
   const hasPlay = exists("play", slug, "index.html");
-  let chart: LoadedGame["chart"] = null;
+  const charts: LoadedChart[] = [];
   for (const c of summary?.charts ?? []) {
     const name = chartFileName(slug, c.file);
-    if (exists("charts", name)) {
-      chart = { ...c, src: `/charts/${encodeURIComponent(name)}` };
-      break;
-    }
+    if (exists("charts", name)) charts.push({ ...c, src: `/charts/${encodeURIComponent(name)}` });
   }
-  return { summary, hasPlay, chart, media: loadMedia(slug), repo: repoUrl(slug) };
+  return {
+    summary,
+    runs: readRuns(slug),
+    hasPlay,
+    chart: charts[0] ?? null,
+    charts,
+    media: loadMedia(slug),
+    repo: repoUrl(slug),
+  };
 }
+
+/** GitHub URL of a file or folder on the default branch. */
+export const repoPath = (slug: string, p: string) => `${repoUrl(slug)}/tree/main/${p}`;
+export const commitUrl = (slug: string, sha: string) => `${repoUrl(slug)}/commit/${sha}`;
 
 /** Numbers are formatted for reading; strings from the JSON are shown exactly as written. */
 export function fmt(v: Cell | undefined | unknown): string {

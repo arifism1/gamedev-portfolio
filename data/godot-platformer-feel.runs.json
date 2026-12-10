@@ -1,0 +1,202 @@
+{
+  "project": "godot-platformer-feel",
+  "rawFiles": 18,
+  "cpus": [
+    "Apple M2"
+  ],
+  "cores": [
+    8
+  ],
+  "runtimes": [
+    "Godot 4.7.2-stable (official)"
+  ],
+  "gitShas": [
+    "a345569"
+  ],
+  "renderers": [],
+  "firstRun": "2026-12-10T08:36:12Z",
+  "lastRun": "2026-12-10T08:42:20Z",
+  "load1": null,
+  "runs": [
+    {
+      "file": "exp1_coyote_buffer_seed1.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:36:12Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp1_coyote_buffer_seed101.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:39:08Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp1_coyote_buffer_seed102.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:40:06Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp1_coyote_buffer_seed103.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:04Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp1_coyote_buffer_seed2.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:37:11Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp1_coyote_buffer_seed3.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:38:10Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp2_timestep_seed1.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:05Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp2_timestep_seed101.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:08Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp2_timestep_seed102.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:08Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp2_timestep_seed103.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:09Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp2_timestep_seed2.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:06Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp2_timestep_seed3.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:07Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp3_levels_seed1.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:21Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp3_levels_seed101.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:57Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp3_levels_seed102.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:42:08Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp3_levels_seed103.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:42:20Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp3_levels_seed2.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:33Z",
+      "load1": null,
+      "renderer": null
+    },
+    {
+      "file": "exp3_levels_seed3.json",
+      "cpu": "Apple M2",
+      "cores": 8,
+      "runtime": "Godot 4.7.2-stable (official)",
+      "gitSha": "a345569",
+      "date": "2026-12-10T08:41:45Z",
+      "load1": null,
+      "renderer": null
+    }
+  ]
+}
