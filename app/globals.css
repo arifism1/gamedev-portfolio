@@ -144,7 +144,7 @@ code,
 
 .hero h1 {
   margin: 0;
-  max-width: 13ch;
+  max-width: 15ch;
   font-size: var(--step-3);
   font-weight: 800;
   font-stretch: 125%;
@@ -853,6 +853,9 @@ code,
   .index thead {
     display: none;
   }
+  .index caption {
+    display: block;
+  }
   .index,
   .index tbody,
   .index tr,
@@ -893,4 +896,8 @@ code,
     width: 100%;
     opacity: 0.5;
   }
+}
+
+.evidence--single .decisions {
+  max-width: 760px;
 }

@@ -97,6 +97,7 @@ export function seedGroups(seeds: Seeds): { label: string; values: string }[] {
       label: k
         .replace(/([a-z])([A-Z])/g, "$1 $2")
         .replace(/[_-]+/g, " ")
+        .toLowerCase()
         .replace(/^./, (c) => c.toUpperCase()),
       values: Array.isArray(v) ? v.join(", ") : String(v),
     }));
