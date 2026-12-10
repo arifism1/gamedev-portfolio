@@ -17,6 +17,7 @@ Live: https://gamedev-portfolio-eight.vercel.app
 ```sh
 npm ci
 npm run sync    # copy results, charts, builds and media from the sibling repos
+npm run og      # optional: public/og.png share image from the final posters (needs Playwright)
 npm run build   # static export to out/
 vercel --prod   # deploy
 ```
