@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Props {
   slug: string;
@@ -12,13 +12,32 @@ interface Props {
 
 export default function PlayEmbed({ slug, title, note, available, children }: Props) {
   const [playing, setPlaying] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const src = `/play/${slug}/index.html`;
+
+  // Keyboard-driven games need focus inside the iframe as soon as it appears.
+  useEffect(() => {
+    if (playing) frameRef.current?.focus();
+  }, [playing]);
+
+  const focusGame = () => {
+    const f = frameRef.current;
+    if (!f) return;
+    f.focus();
+    try {
+      f.contentWindow?.focus();
+    } catch {
+      /* cross-origin: the element focus above is enough */
+    }
+  };
 
   if (playing) {
     return (
       <div className="play play--live">
         <iframe
+          ref={frameRef}
           src={src}
+          onLoad={focusGame}
           title={`${title}: playable build`}
           allow="fullscreen; xr-spatial-tracking; gamepad; autoplay"
           allowFullScreen

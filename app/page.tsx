@@ -182,7 +182,7 @@ function ProjectSection({ project }: { project: LoadedProject }) {
                 {stats.map((s, i) => (
                   <div key={i}>
                     <dt>{s.label}</dt>
-                    <dd className="stats__value num">{fmt(s.value)}</dd>
+                    <dd className={`stats__value num${fmt(s.value).length > 18 ? " stats__value--long" : ""}`}>{fmt(s.value)}</dd>
                     {s.detail ? <dd className="stats__detail">{s.detail}</dd> : null}
                   </div>
                 ))}
@@ -234,9 +234,12 @@ function ProjectSection({ project }: { project: LoadedProject }) {
 
         {table && (
           <div className="results">
+            <p className="results__title" aria-hidden="true">
+              {table.title}
+            </p>
             <div className="results__scroll" tabIndex={0} role="region" aria-label={table.title}>
               <table>
-                <caption>{table.title}</caption>
+                <caption className="sr-only">{table.title}</caption>
                 <thead>
                   <tr>
                     {table.columns.map((c, ci) => (
