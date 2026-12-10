@@ -63,11 +63,22 @@ export function loadProjects(): LoadedProject[] {
 }
 
 /** Numbers are formatted for reading; strings from the JSON are shown exactly as written. */
-export function fmt(v: Cell | undefined): string {
+export function fmt(v: Cell | undefined | unknown): string {
   if (v === null || v === undefined) return "n/a";
   if (typeof v === "boolean") return v ? "yes" : "no";
   if (typeof v === "string") return v;
-  if (!Number.isFinite(v)) return "n/a";
+  if (Array.isArray(v)) return v.map((x) => fmt(x)).join(", ");
+  if (typeof v === "object") {
+    // Tolerate {mean, lo, hi} cells from stats.mjs instead of rendering nothing.
+    const o = v as Record<string, unknown>;
+    if (typeof o.mean === "number") {
+      const ci = typeof o.lo === "number" && typeof o.hi === "number" ? ` [${fmt(o.lo)}, ${fmt(o.hi)}]` : "";
+      return `${fmt(o.mean)}${ci}`;
+    }
+    if ("value" in o) return fmt(o.value);
+    return "n/a";
+  }
+  if (typeof v !== "number" || !Number.isFinite(v)) return "n/a";
   if (Number.isInteger(v)) return v.toLocaleString("en-US");
   const a = Math.abs(v);
   if (a >= 1000) return Math.round(v).toLocaleString("en-US");
