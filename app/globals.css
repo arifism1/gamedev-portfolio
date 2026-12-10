@@ -290,13 +290,20 @@ kbd,
   background: var(--accent);
 }
 
+/* Two layers keep the intro readable over moving trailers: a near-opaque band behind the text that
+   fades out over the right-hand tiles, plus a soft vignette at the bottom. */
 .hero__scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(7, 11, 19, 0.96) 0%, rgba(7, 11, 19, 0.9) 38%, rgba(7, 11, 19, 0.45) 56%, rgba(7, 11, 19, 0) 74%),
-    linear-gradient(0deg, rgba(7, 11, 19, 0.7) 0%, rgba(7, 11, 19, 0) 40%);
+    linear-gradient(90deg, rgba(7, 11, 19, 0.98) 0%, rgba(7, 11, 19, 0.95) 42%, rgba(7, 11, 19, 0.7) 54%, rgba(7, 11, 19, 0.15) 70%, rgba(7, 11, 19, 0) 80%),
+    linear-gradient(0deg, rgba(7, 11, 19, 0.75) 0%, rgba(7, 11, 19, 0) 42%);
+}
+
+.hero__copy h1,
+.hero__copy p {
+  text-shadow: 0 2px 18px rgba(5, 8, 13, 0.85), 0 0 2px rgba(5, 8, 13, 0.6);
 }
 
 .hero__copy {
@@ -641,6 +648,11 @@ kbd,
   gap: 14px;
   padding: 24px;
   text-align: center;
+  background: radial-gradient(ellipse 46% 42% at 50% 50%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0) 100%);
+}
+
+.embed__note {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
 }
 
 .embed__play {
@@ -764,6 +776,32 @@ kbd,
   height: 8px;
   border-radius: 2px;
   background: var(--accent);
+}
+
+.features strong {
+  font-weight: 650;
+}
+
+.modes {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.modes > div {
+  padding-left: 14px;
+  border-left: 2px solid var(--accent2);
+}
+
+.modes dt {
+  font-weight: 650;
+}
+
+.modes dd {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .controls h3 {

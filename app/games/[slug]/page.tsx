@@ -91,10 +91,29 @@ export default async function GamePage({ params }: PageProps<"/games/[slug]">) {
           ))}
           <h3>Features</h3>
           <ul className="features">
-            {game.features.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
+            {game.features.map((f) =>
+              typeof f === "string" ? (
+                <li key={f}>{f}</li>
+              ) : (
+                <li key={f.title}>
+                  <strong>{f.title}.</strong> {f.text}
+                </li>
+              ),
+            )}
           </ul>
+          {game.modes && (
+            <>
+              <h3>{game.modes.title}</h3>
+              <dl className="modes">
+                {game.modes.items.map((m) => (
+                  <div key={m.name}>
+                    <dt>{m.name}</dt>
+                    <dd>{m.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
         </section>
 
         <section className="game__controls" aria-labelledby="controls-title">

@@ -3,7 +3,8 @@
 //   ../<project>/results/summary.json   -> data/<project>.json
 //   ../<project>/results/<chart file>   -> public/charts/<project>-<file>   (every chart listed in summary.json)
 //   ../<project>/dist/ (or Godot build/web/) -> public/play/<project>/      (old copy deleted first)
-//   ../<project>/media/{trailer.webm,trailer.mp4,trailer.gif,poster.png} -> public/media/<project>/ (+ poster.jpg via sips)
+//   ../<project>/media/{trailer.webm,trailer.mp4,trailer.gif,poster.png or trailer-poster.png} -> public/media/<project>/
+//     (the poster is always saved as poster.png, plus a smaller poster.jpg via sips when that is smaller)
 //   No final poster yet? The newest milestone screenshot in $ROOT/.cache/review/<project>/ becomes a TEMPORARY
 //   poster in public/media-temp/<project>/ (git- and vercel-ignored, so it never ships as final art).
 // Nothing is deleted for a project whose source is missing, so a partial sync never blanks the site.
@@ -21,7 +22,14 @@ const PROJECTS = [
   { slug: "webxr-interaction-lab", build: "dist", tempPoster: ["title", "round"] },
   { slug: "procgen-balance-sim", build: "dist", tempPoster: ["gameplay", "title"] },
 ];
-const MEDIA_FILES = ["trailer.webm", "trailer.mp4", "trailer.gif", "poster.png"];
+// Destination name -> accepted source names (first found wins). trailer-poster.png is a gameplay frame used as the poster.
+const MEDIA = {
+  "trailer.webm": ["trailer.webm"],
+  "trailer.mp4": ["trailer.mp4"],
+  "trailer.gif": ["trailer.gif"],
+  "poster.png": ["poster.png", "trailer-poster.png"],
+};
+const MEDIA_FILES = Object.keys(MEDIA);
 
 /** Writes a web-sized JPEG next to a PNG poster (macOS sips). Returns false when sips is unavailable. */
 function makeJpeg(png, jpg) {
@@ -154,14 +162,17 @@ for (const { slug, build, tempPoster } of PROJECTS) {
   const mediaSrc = path.join(projDir, "media");
   const mediaDest = path.join(SITE, "public", "media", slug);
   const tempDest = path.join(SITE, "public", "media-temp", slug);
-  const found = MEDIA_FILES.filter((f) => fs.existsSync(path.join(mediaSrc, f)));
+  const sources = Object.fromEntries(
+    MEDIA_FILES.map((dest) => [dest, MEDIA[dest].find((src) => fs.existsSync(path.join(mediaSrc, src)))]),
+  );
+  const found = MEDIA_FILES.filter((f) => sources[f]);
   if (found.length) {
     fs.rmSync(mediaDest, { recursive: true, force: true });
     fs.mkdirSync(mediaDest, { recursive: true });
     for (const f of found) {
-      fs.copyFileSync(path.join(mediaSrc, f), path.join(mediaDest, f));
+      fs.copyFileSync(path.join(mediaSrc, sources[f]), path.join(mediaDest, f));
       const mb = (fs.statSync(path.join(mediaDest, f)).size / 1048576).toFixed(1);
-      log(slug, `media     <- ${rel(path.join(mediaSrc, f))} (${mb} MB)`);
+      log(slug, `media     <- ${rel(path.join(mediaSrc, sources[f]))}${sources[f] !== f ? ` as ${f}` : ""} (${mb} MB)`);
     }
     if (found.includes("poster.png") && makeJpeg(path.join(mediaDest, "poster.png"), path.join(mediaDest, "poster.jpg")))
       log(slug, `media     poster.jpg made from poster.png`);
