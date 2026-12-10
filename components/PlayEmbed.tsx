@@ -13,7 +13,8 @@ interface Props {
 export default function PlayEmbed({ slug, title, note, available, children }: Props) {
   const [playing, setPlaying] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const src = `/play/${slug}/index.html`;
+  // Vercel serves exported .html files without the extension, so link the folder URL.
+  const src = `/play/${slug}/`;
 
   // Keyboard-driven games need focus inside the iframe as soon as it appears.
   useEffect(() => {

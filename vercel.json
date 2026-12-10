@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/play/:project/index.html", "destination": "/play/:project/", "permanent": false }
+  ]
+}
