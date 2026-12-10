@@ -41,21 +41,20 @@ export interface ProjectSummary {
   decisions: Decision[];
 }
 
-export interface ProjectMeta {
-  slug: string;
-  title: string;
-  tags: string[];
-  summary: string;
-  question: string;
-  accent: string;
-  playNote: string;
-  motif: "doors" | "jump" | "throw" | "dungeon";
+export interface GameMedia {
+  /** Poster image URL (JPEG when sync could make one), or null for the drawn fallback. */
+  poster: string | null;
+  /** True when the poster is a temporary milestone screenshot, not final key art. */
+  posterIsTemp: boolean;
+  trailerWebm: string | null;
+  trailerMp4: string | null;
+  trailerGif: string | null;
 }
 
-export interface LoadedProject {
-  meta: ProjectMeta;
+export interface LoadedGame {
   summary: ProjectSummary | null;
   hasPlay: boolean;
   chart: (ChartRef & { src: string }) | null;
+  media: GameMedia;
   repo: string;
 }

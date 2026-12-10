@@ -1,16 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import { PROJECTS, repoUrl } from "./projects";
 import type {
   Cell,
   ChartRef,
   Decision,
+  GameMedia,
   HeadlineStat,
-  LoadedProject,
+  LoadedGame,
   ProjectSummary,
   ResultsTable,
   Seeds,
 } from "./types";
+
+export const GITHUB_USER = "arifism1";
+export const repoUrl = (slug: string) => `https://github.com/${GITHUB_USER}/${slug}`;
 
 const ROOT = process.cwd();
 // PORTFOLIO_DATA_DIR lets a local preview point at fixture data outside the repo; builds use data/.
@@ -46,20 +49,37 @@ function readSummary(slug: string): ProjectSummary | null {
   }
 }
 
-export function loadProjects(): LoadedProject[] {
-  return PROJECTS.map((meta) => {
-    const summary = readSummary(meta.slug);
-    const hasPlay = fs.existsSync(path.join(PUBLIC_DIR, "play", meta.slug, "index.html"));
-    let chart: LoadedProject["chart"] = null;
-    for (const c of summary?.charts ?? []) {
-      const name = chartFileName(meta.slug, c.file);
-      if (fs.existsSync(path.join(PUBLIC_DIR, "charts", name))) {
-        chart = { ...c, src: `/charts/${encodeURIComponent(name)}` };
-        break;
-      }
+const exists = (...parts: string[]) => fs.existsSync(path.join(PUBLIC_DIR, ...parts));
+
+/** Final media lives in public/media/<slug>/; temporary milestone posters in public/media-temp/<slug>/ (never committed). */
+function loadMedia(slug: string): GameMedia {
+  const pick = (dir: string, names: string[]) => {
+    for (const n of names) if (exists(dir, slug, n)) return `/${dir}/${slug}/${n}`;
+    return null;
+  };
+  const finalPoster = pick("media", ["poster.jpg", "poster.png"]);
+  const tempPoster = finalPoster ? null : pick("media-temp", ["poster.jpg", "poster.png"]);
+  return {
+    poster: finalPoster ?? tempPoster,
+    posterIsTemp: !finalPoster && !!tempPoster,
+    trailerWebm: pick("media", ["trailer.webm"]),
+    trailerMp4: pick("media", ["trailer.mp4"]),
+    trailerGif: pick("media", ["trailer.gif"]),
+  };
+}
+
+export function loadGame(slug: string): LoadedGame {
+  const summary = readSummary(slug);
+  const hasPlay = exists("play", slug, "index.html");
+  let chart: LoadedGame["chart"] = null;
+  for (const c of summary?.charts ?? []) {
+    const name = chartFileName(slug, c.file);
+    if (exists("charts", name)) {
+      chart = { ...c, src: `/charts/${encodeURIComponent(name)}` };
+      break;
     }
-    return { meta, summary, hasPlay, chart, repo: repoUrl(meta.slug) };
-  });
+  }
+  return { summary, hasPlay, chart, media: loadMedia(slug), repo: repoUrl(slug) };
 }
 
 /** Numbers are formatted for reading; strings from the JSON are shown exactly as written. */
